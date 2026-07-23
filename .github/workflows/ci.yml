@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy,rustfmt
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Test
+        run: cargo test --workspace
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Validate rule manifest
+        run: cargo run -p chemsema-nmr-cli -- validate-rules rules/manifest.v1.json
+      - name: Validate protocol fixture
+        run: cargo run -p chemsema-nmr-cli -- validate-request fixtures/requests/methane-13c.json

@@ -1,0 +1,20 @@
+{
+  "schema": "chemsema.nmr-prediction-request.v1",
+  "molecule": {
+    "id": "methane",
+    "atoms": [
+      {
+        "id": "a1",
+        "atomicNumber": 6,
+        "implicitHydrogens": 4
+      }
+    ],
+    "bonds": []
+  },
+  "nucleus": "13C",
+  "conditions": {
+    "solvent": "CDCl3",
+    "frequencyMHz": 100.6,
+    "temperatureKelvin": 298.15
+  }
+}
